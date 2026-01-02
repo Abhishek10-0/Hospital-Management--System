@@ -12,7 +12,7 @@ import StaffProfile from './pages/StaffProfile';
 
 function App() {
   return (
-    <Router basename="/LifeBridgeHospital"> {/* Set the basename to match your context path */}
+    <Router>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
@@ -28,4 +28,4 @@ function App() {
   );
 }
 
-export default App;                                                          
+export default App;
