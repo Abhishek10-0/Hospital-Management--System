@@ -1,0 +1,333 @@
+/* Doctor Profile Styles */
+.doctor-profile-root {
+  min-height: 100vh;
+  background: var(--background);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Navigation */
+.doctor-navbar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.doctor-navbar-content {
+  max-width: 100%;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.doctor-navbar-brand {
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.doctor-navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.doctor-navbar-username {
+  color: white;
+  font-weight: 500;
+}
+
+.doctor-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  color: #667eea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Layout */
+.doctor-layout {
+  display: flex;
+  min-height: calc(100vh - 76px);
+}
+
+/* Sidebar */
+.doctor-sidebar {
+  width: 260px;
+  background: var(--surface);
+  border-right: 1px solid var(--border-color);
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.05);
+  padding: 24px 0;
+}
+
+.doctor-sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.doctor-sidebar-link {
+  display: block;
+  padding: 14px 24px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  font-size: 16px;
+}
+
+.doctor-sidebar-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #667eea;
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.doctor-sidebar-link:hover {
+  background: rgba(102, 126, 234, 0.08);
+  color: #667eea;
+}
+
+.doctor-sidebar-link:hover::before {
+  transform: scaleY(1);
+}
+
+.doctor-sidebar-link.active {
+  background: rgba(102, 126, 234, 0.12);
+  color: #667eea;
+  font-weight: 600;
+}
+
+.doctor-sidebar-link.active::before {
+  transform: scaleY(1);
+}
+
+/* Main Content */
+.doctor-main {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+.doctor-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Welcome Section */
+.doctor-welcome {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  color: white;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-lg);
+}
+
+.doctor-welcome h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.doctor-welcome p {
+  font-size: 18px;
+  opacity: 0.95;
+}
+
+/* Stats Grid */
+.doctor-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.doctor-stat-card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+  transition: all 0.3s ease;
+  border-top: 4px solid;
+}
+
+.doctor-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.doctor-stat-card.patients {
+  border-top-color: #3b82f6;
+}
+
+.doctor-stat-card.appointments {
+  border-top-color: #10b981;
+}
+
+.doctor-stat-card.consultations {
+  border-top-color: #f59e0b;
+}
+
+.doctor-stat-card.prescriptions {
+  border-top-color: #ef4444;
+}
+
+.doctor-stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.doctor-stat-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.doctor-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.doctor-stat-card.patients .doctor-stat-icon {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.doctor-stat-card.appointments .doctor-stat-icon {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.doctor-stat-card.consultations .doctor-stat-icon {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+.doctor-stat-card.prescriptions .doctor-stat-icon {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.doctor-stat-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.doctor-stat-description {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* Schedule Section */
+.doctor-schedule-section {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.doctor-schedule-header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.doctor-schedule-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Appointment List */
+.doctor-appointment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.doctor-appointment-item {
+  padding: 20px;
+  background: var(--background);
+  border-radius: var(--radius-sm);
+  border-left: 4px solid #667eea;
+  transition: all 0.3s ease;
+}
+
+.doctor-appointment-item:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow-sm);
+}
+
+.doctor-appointment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.doctor-appointment-patient {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.doctor-appointment-time {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.doctor-appointment-details {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .doctor-layout {
+    flex-direction: column;
+  }
+  
+  .doctor-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .doctor-main {
+    padding: 20px;
+  }
+  
+  .doctor-welcome {
+    padding: 24px;
+  }
+  
+  .doctor-welcome h1 {
+    font-size: 24px;
+  }
+}
